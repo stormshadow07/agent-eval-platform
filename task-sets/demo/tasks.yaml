@@ -1,0 +1,91 @@
+# Demo set for the mock adapter: eight small catalog-extraction tasks with the page text inside the prompt (no fixtures).
+# The real pool of 40 tasks over page files is task-sets/catalog-pool. Format: packages/shared/src/schemas.ts (taskSchema).
+name: Demo (catalog extraction)
+description: Eight small tasks over short snippets of provider pages (ages, schedules, prices, programs, provider), graded by exact JSON field match (for the mock adapter).
+tasks:
+  - key: ages-plain
+    category: ages
+    steps:
+      - prompt: 'Page text: "Little Otters swim class, ages 4-6, Mondays." Give the age range, in years, of the program "Little Otters". Reply with a JSON object of the form {"age_min": number|null, "age_max": number|null}. Reply with the JSON object only.'
+    scorers:
+      - { type: json_match, expected: { age_min: 4, age_max: 6 } }
+    timeoutSec: 120
+    maxTurns: 10
+
+  - key: ages-months
+    category: ages
+    steps:
+      - prompt: 'Page text: "Baby Splash is for babies from 6 to 18 months, with a grown-up in the water." Give the age range, in years, of the program "Baby Splash". Reply with a JSON object of the form {"age_min": number|null, "age_max": number|null}. Reply with the JSON object only.'
+    scorers:
+      - { type: json_match, expected: { age_min: 0.5, age_max: 1.5 } }
+    timeoutSec: 120
+    maxTurns: 10
+
+  - key: schedule-plain
+    category: schedules
+    steps:
+      - prompt: 'Page text: "Junior Splash: Saturday 9:30 am - 10:15 am." Give the weekly schedule of the program "Junior Splash". Reply with a JSON object of the form {"schedule": [{"day": "mon"|"tue"|"wed"|"thu"|"fri"|"sat"|"sun", "start": "HH:MM", "end": "HH:MM"|null}]}, with times in 24-hour format. Reply with the JSON object only.'
+    scorers:
+      - { type: json_match, expected: { schedule: [{ day: sat, start: '09:30', end: '10:15' }] } }
+    timeoutSec: 120
+    maxTurns: 10
+
+  - key: schedule-range
+    category: schedules
+    steps:
+      - prompt: 'Page text: "After-School Robotics: Mon-Wed 3:30-5:00 pm." Give the weekly schedule of the program "After-School Robotics". Reply with a JSON object of the form {"schedule": [{"day": "mon"|"tue"|"wed"|"thu"|"fri"|"sat"|"sun", "start": "HH:MM", "end": "HH:MM"|null}]}, with times in 24-hour format. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          schedule:
+            - { day: mon, start: '15:30', end: '17:00' }
+            - { day: tue, start: '15:30', end: '17:00' }
+            - { day: wed, start: '15:30', end: '17:00' }
+    timeoutSec: 120
+    maxTurns: 10
+
+  - key: price-plain
+    category: prices
+    steps:
+      - prompt: 'Page text: "Day Camp: $55 per day." Give the price of the program "Day Camp". Reply with a JSON object of the form {"amount": number|null, "unit": "class"|"week"|"2-weeks"|"month"|"semester"|"day"|"package"|null}, where unit is what the amount pays for. Reply with the JSON object only.'
+    scorers:
+      - { type: json_match, expected: { amount: 55, unit: day } }
+    timeoutSec: 120
+    maxTurns: 10
+
+  - key: price-card
+    category: prices
+    steps:
+      - prompt: 'Page text: "Gymnastics Fun: $45 cash / $48 card per class. Registration fee $20." Give the price of the program "Gymnastics Fun". Reply with a JSON object of the form {"amount": number|null, "unit": "class"|"week"|"2-weeks"|"month"|"semester"|"day"|"package"|null}, where unit is what the amount pays for. Reply with the JSON object only.'
+    scorers:
+      - { type: json_match, expected: { amount: 48, unit: class } }
+    timeoutSec: 120
+    maxTurns: 10
+
+  - key: programs-list
+    category: programs
+    steps:
+      - prompt: 'Page text: "Our classes: Pottery Playground, Chess Club, Adult Yoga (grown-ups only), Open Gym Fridays, Young Chefs." List the programs this provider offers. Reply with a JSON object of the form {"programs": [string]}, using the program names as the page gives them. Reply with the JSON object only.'
+    scorers:
+      - { type: json_match, expected: { programs: [Chess Club, Pottery Playground, Young Chefs] } }
+    timeoutSec: 120
+    maxTurns: 10
+
+  - key: provider-contact
+    category: provider
+    steps:
+      - prompt: 'Page text: "Marigold Dance Studio, LLC - Where Every Child Shines. 17 Poppy Lane, Tulsa, OK 74103. Phone 918-555-0144. Email: info@marigolddance.example.com." Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          {
+            name: Marigold Dance Studio,
+            street: 17 Poppy Lane,
+            city: Tulsa,
+            state: OK,
+            zip: '74103',
+            phone: '+19185550144',
+            email: info@marigolddance.example.com,
+          }
+    timeoutSec: 120
+    maxTurns: 10

@@ -1,0 +1,354 @@
+# Selected from task-sets/catalog-pool by the rule in docs/RESULTS.md, Part 1. Do not edit by hand; edit the pool.
+name: Catalog
+description: 22 catalog-extraction tasks selected from catalog-pool by the pilot rule in docs/RESULTS.md (every task was neither passed nor failed by all pilot runs, or had a fixture defect that was fixed).
+tasks:
+  - key: ages-03-baby-splash
+    category: ages
+    workspaceFixture: fixtures/ages-03-baby-splash
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Find the age range, in years, of the program "Baby Splash". Reply with a JSON object of the form {"age_min": number|null, "age_max": number|null}. Ages are numbers in years, with at most 2 decimals. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          age_min: 0.5
+          age_max: 1.5
+    timeoutSec: 150
+    maxTurns: 10
+  - key: ages-04-junior-builders
+    category: ages
+    workspaceFixture: fixtures/ages-04-junior-builders
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Find the age range, in years, of the program "Robotics Lab". Reply with a JSON object of the form {"age_min": number|null, "age_max": number|null}. Ages are numbers in years, with at most 2 decimals. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          age_min: 8
+          age_max: 10
+    timeoutSec: 150
+    maxTurns: 10
+  - key: ages-08-creative-crawlers
+    category: ages
+    workspaceFixture: fixtures/ages-08-creative-crawlers
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Find the age range, in years, of the program "Creative Crawlers". Reply with a JSON object of the form {"age_min": number|null, "age_max": number|null}. Ages are numbers in years, with at most 2 decimals. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          age_min: 0.33
+          age_max: 3
+    timeoutSec: 150
+    maxTurns: 10
+  - key: schedules-08-spring-break-camp
+    category: schedules
+    workspaceFixture: fixtures/schedules-08-spring-break-camp
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Find the weekly schedule of the program "Spring Break Camp". Reply with a JSON object of the form {"schedule": [{"day": "mon"|"tue"|"wed"|"thu"|"fri"|"sat"|"sun", "start": "HH:MM", "end": "HH:MM"|null}]}, with times in 24-hour format: one entry per day and time slot, sorted by day (mon first) and then by start time. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          schedule:
+            - day: mon
+              start: '09:00'
+              end: '12:00'
+            - day: tue
+              start: '09:00'
+              end: '12:00'
+            - day: wed
+              start: '09:00'
+              end: '12:00'
+            - day: wed
+              start: '13:00'
+              end: '15:00'
+            - day: thu
+              start: '09:00'
+              end: '12:00'
+            - day: thu
+              start: '13:00'
+              end: '15:00'
+            - day: fri
+              start: '09:00'
+              end: '12:00'
+            - day: fri
+              start: '13:00'
+              end: '15:00'
+    timeoutSec: 150
+    maxTurns: 10
+  - key: prices-04-gymnastics-fun
+    category: prices
+    workspaceFixture: fixtures/prices-04-gymnastics-fun
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Find the price of the program "Gymnastics Fun". Reply with a JSON object of the form {"amount": number|null, "unit": "class"|"week"|"2-weeks"|"month"|"semester"|"day"|"package"|null}, where unit is what the amount pays for. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          amount: 48
+          unit: class
+    timeoutSec: 150
+    maxTurns: 10
+  - key: prices-07-junior-soccer
+    category: prices
+    workspaceFixture: fixtures/prices-07-junior-soccer
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Find the price of the program "Junior Soccer Academy". Reply with a JSON object of the form {"amount": number|null, "unit": "class"|"week"|"2-weeks"|"month"|"semester"|"day"|"package"|null}, where unit is what the amount pays for. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          amount: 122
+          unit: month
+    timeoutSec: 150
+    maxTurns: 10
+  - key: prices-08-private-lessons
+    category: prices
+    workspaceFixture: fixtures/prices-08-private-lessons
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Find the price of the program "Private Lessons". Reply with a JSON object of the form {"amount": number|null, "unit": "class"|"week"|"2-weeks"|"month"|"semester"|"day"|"package"|null}, where unit is what the amount pays for. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          amount: null
+          unit: null
+    timeoutSec: 150
+    maxTurns: 10
+  - key: programs-01-willow-creek
+    category: programs
+    workspaceFixture: fixtures/programs-01-willow-creek
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. List the programs this provider offers. Reply with a JSON object of the form {"programs": [string]}, using the program names as the page gives them, sorted alphabetically in ASCII order (digits, then upper case, then lower case). Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          programs:
+            - Chess Club
+            - Junior Tennis
+            - Mini Movers
+            - Pottery Playground
+            - Young Chefs
+    timeoutSec: 150
+    maxTurns: 10
+  - key: programs-03-bouncy-gym
+    category: programs
+    workspaceFixture: fixtures/programs-03-bouncy-gym
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. List the programs this provider offers. Reply with a JSON object of the form {"programs": [string]}, using the program names as the page gives them, sorted alphabetically in ASCII order (digits, then upper case, then lower case). Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          programs:
+            - Birthday Party Package
+            - Kids Ninja Zone
+            - Preschool Gym
+    timeoutSec: 150
+    maxTurns: 10
+  - key: programs-04-swim-levels
+    category: programs
+    workspaceFixture: fixtures/programs-04-swim-levels
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. List the programs this provider offers. Reply with a JSON object of the form {"programs": [string]}, using the program names as the page gives them, sorted alphabetically in ASCII order (digits, then upper case, then lower case). Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          programs:
+            - Swim Lessons - Level 1
+            - Swim Lessons - Level 2
+            - Swim Lessons - Level 3
+            - Water Polo Juniors
+    timeoutSec: 150
+    maxTurns: 10
+  - key: programs-05-dance-timetable
+    category: programs
+    workspaceFixture: fixtures/programs-05-dance-timetable
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. List the programs this provider offers. Reply with a JSON object of the form {"programs": [string]}, using the program names as the page gives them, sorted alphabetically in ASCII order (digits, then upper case, then lower case). Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          programs:
+            - Ballet 1
+            - Hip-Hop Kids
+            - Tap 1
+    timeoutSec: 150
+    maxTurns: 10
+  - key: programs-06-maker-lab
+    category: programs
+    workspaceFixture: fixtures/programs-06-maker-lab
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. List the programs this provider offers. Reply with a JSON object of the form {"programs": [string]}, using the program names as the page gives them, sorted alphabetically in ASCII order (digits, then upper case, then lower case). Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          programs:
+            - 3D Printing Club
+            - Art Lab
+            - Birthday Maker Party
+            - STEM Saturdays
+            - eSports Skills Lab
+            - iCode Juniors
+    timeoutSec: 150
+    maxTurns: 10
+  - key: programs-07-gymnastics-club
+    category: programs
+    workspaceFixture: fixtures/programs-07-gymnastics-club
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. List the programs this provider offers. Reply with a JSON object of the form {"programs": [string]}, using the program names as the page gives them, sorted alphabetically in ASCII order (digits, then upper case, then lower case). Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          programs:
+            - Birthday Parties
+            - Summer Camp
+            - Tumbling - Ages 3-5
+            - Tumbling - Ages 6-9
+    timeoutSec: 150
+    maxTurns: 10
+  - key: programs-08-moonrise-makers
+    category: programs
+    workspaceFixture: fixtures/programs-08-moonrise-makers
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. List the programs this provider offers. Reply with a JSON object of the form {"programs": [string]}, using the program names as the page gives them, sorted alphabetically in ASCII order (digits, then upper case, then lower case). Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          programs:
+            - Art Camp
+            - Clay Kids
+            - Teen Sketchbook
+            - Young Artists - Beginner
+            - Young Artists - Intermediate
+    timeoutSec: 150
+    maxTurns: 10
+  - key: provider-01-rainbow-ridge
+    category: provider
+    workspaceFixture: fixtures/provider-01-rainbow-ridge
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Write state as the 2-letter upper-case code, phone as +1 followed by the 10 digits, and email in lower case. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          name: Rainbow Ridge Kids Club
+          street: 62 Maple Court
+          city: Eugene
+          state: OR
+          zip: '97401'
+          phone: '+15415550102'
+          email: club@rainbowridge.example.com
+    timeoutSec: 150
+    maxTurns: 10
+  - key: provider-02-little-sprouts
+    category: provider
+    workspaceFixture: fixtures/provider-02-little-sprouts
+    steps:
+      - prompt: 'The file page.md in the current directory is a scraped web page of a local class-and-activity provider. Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Write state as the 2-letter upper-case code, phone as +1 followed by the 10 digits, and email in lower case. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          name: Little Sprouts Garden School
+          street: 5 Orchard Road
+          city: Brattleboro
+          state: VT
+          zip: '05301'
+          phone: '+18025550173'
+          email: hello@littlesprouts.example.org
+    timeoutSec: 150
+    maxTurns: 10
+  - key: provider-03-marigold-dance
+    category: provider
+    workspaceFixture: fixtures/provider-03-marigold-dance
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Write state as the 2-letter upper-case code, phone as +1 followed by the 10 digits, and email in lower case. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          name: Marigold Dance Studio
+          street: 17 Poppy Lane
+          city: Tulsa
+          state: OK
+          zip: '74103'
+          phone: '+19185550144'
+          email: info@marigolddance.example.com
+    timeoutSec: 150
+    maxTurns: 10
+  - key: provider-04-kid-zone
+    category: provider
+    workspaceFixture: fixtures/provider-04-kid-zone
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Write state as the 2-letter upper-case code, phone as +1 followed by the 10 digits, and email in lower case. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          name: Kid Zone Learning Centers
+          street: 1200 Commerce Boulevard
+          city: Columbus
+          state: OH
+          zip: '43215'
+          phone: '+16145550131'
+          email: info@kidzonelearning.org
+    timeoutSec: 150
+    maxTurns: 10
+  - key: provider-05-coastline-swim
+    category: provider
+    workspaceFixture: fixtures/provider-05-coastline-swim
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Write state as the 2-letter upper-case code, phone as +1 followed by the 10 digits, and email in lower case. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          name: Summit Splash Swim Academy
+          street: 9 Summit Way
+          city: Boulder
+          state: CO
+          zip: '80302'
+          phone: '+17205550146'
+          email: swim@summitsplash.example.com
+    timeoutSec: 150
+    maxTurns: 10
+  - key: provider-06-sunnybrook-arts
+    category: provider
+    workspaceFixture: fixtures/provider-06-sunnybrook-arts
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Write state as the 2-letter upper-case code, phone as +1 followed by the 10 digits, and email in lower case. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          name: Sunnybrook Arts
+          street: 30 Pine Street
+          city: Salem
+          state: OR
+          zip: '97301'
+          phone: '+15035550146'
+          email: hello@sunnybrookarts.example.org
+    timeoutSec: 150
+    maxTurns: 10
+  - key: provider-07-lakeside-youth
+    category: provider
+    workspaceFixture: fixtures/provider-07-lakeside-youth
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Write state as the 2-letter upper-case code, phone as +1 followed by the 10 digits, and email in lower case. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          name: Lakeside Youth Sports
+          street: 48 Birchwood Lane
+          city: Naperville
+          state: IL
+          zip: '60540'
+          phone: '+16305550117'
+          email: contact@lakesideyouth.example.net
+    timeoutSec: 150
+    maxTurns: 10
+  - key: provider-08-peregrine-climbing
+    category: provider
+    workspaceFixture: fixtures/provider-08-peregrine-climbing
+    steps:
+      - prompt: 'The file page.html in the current directory is a scraped web page of a local class-and-activity provider. Extract the details of the provider. Reply with a JSON object of the form {"name": string, "street": string|null, "city": string|null, "state": string|null, "zip": string|null, "phone": string|null, "email": string|null}. Write state as the 2-letter upper-case code, phone as +1 followed by the 10 digits, and email in lower case. Use null (or an empty list) when the page does not state it. Reply with the JSON object only.'
+    scorers:
+      - type: json_match
+        expected:
+          name: Peregrine Peak Climbing Gym
+          street: null
+          city: Phoenix
+          state: AZ
+          zip: null
+          phone: '+16025550137'
+          email: null
+    timeoutSec: 150
+    maxTurns: 10

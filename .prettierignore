@@ -1,0 +1,11 @@
+dist
+node_modules
+data
+docs/spike
+package-lock.json
+apps/api/src/db/migrations/*Init.ts
+.env
+docs/PLAN.md
+experiments/
+task-sets/catalog-pool/fixtures
+task-sets/catalog/fixtures

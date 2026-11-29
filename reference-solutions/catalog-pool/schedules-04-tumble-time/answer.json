@@ -1,0 +1,19 @@
+{
+  "schedule": [
+    {
+      "day": "tue",
+      "start": "17:00",
+      "end": "18:00"
+    },
+    {
+      "day": "thu",
+      "start": "17:00",
+      "end": "18:00"
+    },
+    {
+      "day": "sat",
+      "start": "10:00",
+      "end": null
+    }
+  ]
+}

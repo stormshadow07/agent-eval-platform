@@ -1,0 +1,52 @@
+# One command: docker compose up --build   (web on http://localhost:8080; the API is reachable only through it)
+#
+# The provider key: Compose reads ./.env (if it exists) for the ${...} substitutions below, so a missing
+# .env is fine and the stack starts without a key. We deliberately do not use `env_file: {required: false}`:
+# that syntax needs Compose 2.24 and this project supports 2.12.
+#
+# Isolation: the API is not published. Every API request needs a token that the API generates at start into the `evals-secret`
+# volume (root-only inside the API container) and that the web container's nginx adds to proxied requests. The agent under
+# test runs as a per-slot unix user inside the API container and can read neither the token, the database, the task and skill
+# sources, nor other trials.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    init: true
+    environment:
+      ADAPTER: ${ADAPTER:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MOCK_LATENCY_MS: ${MOCK_LATENCY_MS:-300}
+      INFRA_RETRIES: ${INFRA_RETRIES:-2}
+      RUN_BUDGET_MARGIN_SEC: ${RUN_BUDGET_MARGIN_SEC:-10}
+      STARTUP_ALLOWANCE_SEC: ${STARTUP_ALLOWANCE_SEC:-90}
+      KEEP_TRIAL_DIRS: ${KEEP_TRIAL_DIRS:-0}
+    volumes:
+      - evals-data:/app/data
+      - evals-trials:/trials
+      - evals-secret:/secret
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS -H "x-api-token: $$(cat /secret/api-token)" http://localhost:3000/api/health']
+      interval: 10s
+      timeout: 30s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - '${WEB_PORT:-8080}:80'
+    volumes:
+      - evals-secret:/secret:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  evals-data:
+  evals-trials:
+  evals-secret:

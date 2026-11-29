@@ -1,0 +1,13 @@
+.env
+node_modules/
+dist/
+data/
+*.sqlite
+*.sqlite-journal
+.DS_Store
+
+# Spike scratch homes and workspaces (local evidence only)
+docs/spike/scratch/
+
+__pycache__/
+*.pyc
